@@ -1,0 +1,13 @@
+# Kredensial database lokal (JANGAN di-commit)
+config/koneksi.php
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+
+# Log sementara
+*.log

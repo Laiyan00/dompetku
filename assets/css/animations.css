@@ -1,0 +1,82 @@
+/* ============================================================
+   DompetKu v1.0 — animations.css
+   Hanya menganimasikan transform & opacity.
+   Durasi 180ms–320ms · easing cubic-bezier(0.22, 1, 0.36, 1)
+   ============================================================ */
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.85;
+    }
+}
+
+/* Entrance bertahap (stagger) dipakai lewat custom property --stagger */
+.fade-slide-up {
+    opacity: 0;
+    animation: fadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+/* Tombol + kecil di empty state */
+.empty-icon {
+    animation: softPulse 2200ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation-delay: 500ms;
+}
+
+/* Micro-interaction tap-scale (fallback bila class dipakai tanpa style.css) */
+.tap-scale {
+    transition-property: transform, opacity, background-color, color, border-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tap-scale:active {
+    transform: scale(0.96);
+}
+
+/* Hormati preferensi pengguna: kurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .fade-slide-up {
+        opacity: 1 !important;
+        animation: none !important;
+    }
+
+    .empty-icon {
+        animation: none !important;
+    }
+
+    .tap-scale:active,
+    .btn:active,
+    .icon-btn:active,
+    .nav-item:active,
+    .nav-fab:active,
+    .txn-item:active,
+    .link-more:active {
+        transform: none !important;
+    }
+}
